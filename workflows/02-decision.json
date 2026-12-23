@@ -1,0 +1,660 @@
+{
+  "name": "Venue booking 2 — Programmer decision",
+  "nodes": [
+    {
+      "parameters": {
+        "updates": [
+          "callback_query"
+        ],
+        "additionalFields": {}
+      },
+      "id": "44015d8c-7ef1-431e-9263-131ef172b89a",
+      "name": "Telegram button",
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        0,
+        176
+      ],
+      "webhookId": "5139b608-cb70-4ef6-859c-8467429be477",
+      "credentials": {
+        "telegramApi": {
+          "id": "Q9bhIqof6naVKKmq",
+          "name": "Telegram bot"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "9e6d7b5d-ac80-4cc2-b536-f8f8c52e65fa",
+              "name": "venue_name",
+              "value": "Kombinat",
+              "type": "string"
+            },
+            {
+              "id": "8dff1299-5498-4ae4-99e7-eadaca5c8241",
+              "name": "programmer_chat_id",
+              "value": "PASTE_YOUR_TELEGRAM_CHAT_ID",
+              "type": "string"
+            },
+            {
+              "id": "8d07dfe2-90e6-4618-a403-6f82d4cdc926",
+              "name": "calendar_id",
+              "value": "PASTE_GOOGLE_CALENDAR_ID@group.calendar.google.com",
+              "type": "string"
+            },
+            {
+              "id": "b0107524-5102-49c4-98bf-9e9c955174f5",
+              "name": "venue_csv_url",
+              "value": "PASTE_PUBLISHED_SHEET_CSV_URL",
+              "type": "string"
+            },
+            {
+              "id": "ba7333cd-63ec-4295-9aa8-aa81e95fe69c",
+              "name": "model",
+              "value": "claude-sonnet-5-5",
+              "type": "string"
+            },
+            {
+              "id": "b8281634-75f2-4950-8d13-ea6ad9173a9b",
+              "name": "hubspot_pipeline",
+              "value": "default",
+              "type": "string"
+            },
+            {
+              "id": "d9cb12f1-aab9-4f17-8b3b-08d8c7a978f3",
+              "name": "stage_new",
+              "value": "appointmentscheduled",
+              "type": "string"
+            },
+            {
+              "id": "58d6c692-852f-47e5-a830-2892ebd2ffed",
+              "name": "stage_waiting",
+              "value": "qualifiedtobuy",
+              "type": "string"
+            },
+            {
+              "id": "2de984b8-709e-4ac1-b1ac-55f7ea335215",
+              "name": "stage_confirmed",
+              "value": "closedwon",
+              "type": "string"
+            },
+            {
+              "id": "0649eeba-de2e-4a42-ab65-96cdd751dafc",
+              "name": "stage_declined",
+              "value": "closedlost",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "969e7336-0540-4477-abc9-75e276de915c",
+      "name": "Config",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        224,
+        176
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "0835fedc-c841-4dbc-a820-f8a981eb267e",
+              "leftValue": "={{ String($('Telegram button').first().json.callback_query.from.id) }}",
+              "rightValue": "={{ String($('Config').first().json.programmer_chat_id) }}",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "007c0567-ae37-4445-a4d9-1c59cfae1e17",
+      "name": "Is programmer?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        448,
+        176
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "callback",
+        "queryId": "={{ $('Telegram button').first().json.callback_query.id }}",
+        "additionalFields": {
+          "show_alert": true,
+          "text": "Only the programmer can decide on bookings."
+        }
+      },
+      "id": "f5896c5b-3e9a-45df-b896-75746f09eccb",
+      "name": "Not allowed",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        656,
+        384
+      ],
+      "webhookId": "a238ffa9-5f89-4ca9-9707-b32766e6507a",
+      "credentials": {
+        "telegramApi": {
+          "id": "Q9bhIqof6naVKKmq",
+          "name": "Telegram bot"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT * FROM venue.bookings WHERE id = $1;",
+        "options": {
+          "queryReplacement": "={{ [ parseInt(String($('Telegram button').first().json.callback_query.data).split(':')[1], 10) ] }}"
+        }
+      },
+      "id": "ddf0b025-0f96-4e1f-97f8-f1d4de450e45",
+      "name": "Load booking",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.5,
+      "position": [
+        656,
+        160
+      ],
+      "alwaysOutputData": true,
+      "credentials": {
+        "postgres": {
+          "id": "bu9TTRdaBtIaV0PR",
+          "name": "Venue Postgres"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Works out what the programmer tapped and what to do about it.\nconst cfg = $('Config').first().json;\nconst cb = $('Telegram button').first().json.callback_query;\nconst [action, idStr] = String(cb.data || '').split(':');\nconst row = $('Load booking').first().json;\nconst t = row.triage || {};\n\nconst map = {\n  approve: { status: 'confirmed', stage: cfg.stage_confirmed, email: t.emails?.accept, label: '✅ APPROVED — acceptance sent, calendar booked' },\n  decline: { status: 'declined',  stage: cfg.stage_declined,  email: t.emails?.decline, label: '❌ DECLINED — decline email sent' },\n  ask:     { status: 'waiting',   stage: cfg.stage_waiting,   email: t.emails?.ask,     label: '❓ ASKED FOR INFO — follow-up email sent' },\n};\nconst m = map[action];\n\nreturn [{ json: {\n  action,\n  booking_id: parseInt(idStr, 10),\n  found: Boolean(row.id),\n  already_decided: ['confirmed', 'declined', 'done'].includes(row.status),\n  status: m?.status,\n  stage: m?.stage,\n  label: m?.label,\n  email_subject: m?.email?.subject || `Your booking request: ${row.event_title}`,\n  email_body: m?.email?.body || '',\n  to: row.email,\n  row,\n  chat_id: cb.message.chat.id,\n  message_id: cb.message.message_id,\n  original_text: cb.message.text || '',\n}}];"
+      },
+      "id": "25685472-5ddf-4110-ab67-cd1c23f4fcf2",
+      "name": "Resolve action",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        880,
+        160
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "combinator": "or",
+          "conditions": [
+            {
+              "id": "375982f2-453f-40bb-912e-e5578e658696",
+              "leftValue": "={{ $json.already_decided }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "40324856-1c1a-471a-819c-ecd99a33baa6",
+              "leftValue": "={{ $json.found }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "false",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "bc49a90f-900d-45cc-a9d7-1680f25d88c3",
+      "name": "Already handled?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1104,
+        160
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "callback",
+        "queryId": "={{ $('Telegram button').first().json.callback_query.id }}",
+        "additionalFields": {
+          "show_alert": true,
+          "text": "={{ $json.found ? 'Already decided: ' + $json.row.status : 'Booking not found' }}"
+        }
+      },
+      "id": "8a0fc795-cca5-4f0c-9dcd-c5225df33e91",
+      "name": "Tell: already handled",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1328,
+        0
+      ],
+      "webhookId": "cd5d4e82-4a49-407f-aad7-4f8956345cab",
+      "credentials": {
+        "telegramApi": {
+          "id": "Q9bhIqof6naVKKmq",
+          "name": "Telegram bot"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "callback",
+        "queryId": "={{ $('Telegram button').first().json.callback_query.id }}",
+        "additionalFields": {
+          "text": "Working on it…"
+        }
+      },
+      "id": "c8cdee52-fcf6-4117-b9b8-d3c0b7d5ab89",
+      "name": "Ack button",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1328,
+        256
+      ],
+      "webhookId": "1f6de9f2-6941-46ee-bb9a-25eefc7c2fcd",
+      "credentials": {
+        "telegramApi": {
+          "id": "Q9bhIqof6naVKKmq",
+          "name": "Telegram bot"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Resolve action').first().json.to }}",
+        "subject": "={{ $('Resolve action').first().json.email_subject }}",
+        "emailType": "text",
+        "message": "={{ $('Resolve action').first().json.email_body }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "cd764e6d-3ed0-4294-a6df-e04940d01d18",
+      "name": "Email applicant",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        1536,
+        256
+      ],
+      "webhookId": "f38a8466-7eea-43b0-a338-7541a477c2e4",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "U7Wp0mn0wFanemld",
+          "name": "Gmail"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "UPDATE venue.bookings SET status = $1, decided_at = now() WHERE id = $2;",
+        "options": {
+          "queryReplacement": "={{ [ $('Resolve action').first().json.status, $('Resolve action').first().json.booking_id ] }}"
+        }
+      },
+      "id": "7f585cee-2451-44d1-88f4-6d7c7ded040f",
+      "name": "Update booking",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.5,
+      "position": [
+        1760,
+        256
+      ],
+      "credentials": {
+        "postgres": {
+          "id": "bu9TTRdaBtIaV0PR",
+          "name": "Venue Postgres"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "PATCH",
+        "url": "=https://api.hubapi.com/crm/v3/objects/deals/{{ $('Resolve action').first().json.row.hubspot_deal_id }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ properties: { dealstage: $('Resolve action').first().json.stage } }) }}",
+        "options": {}
+      },
+      "id": "532b02a8-8396-4b11-a709-589cd47824d3",
+      "name": "HubSpot update deal",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1984,
+        256
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "dWiKtQzLAPSMOvka",
+          "name": "HubSpot token"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "f9e041db-e5b5-44bc-bf9c-817ca64e3fd4",
+              "leftValue": "={{ $('Resolve action').first().json.action }}",
+              "rightValue": "approve",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "659dd711-5ed8-42f3-8065-4c1a84f1141d",
+      "name": "Is approve?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2208,
+        256
+      ]
+    },
+    {
+      "parameters": {
+        "calendar": {
+          "__rl": true,
+          "value": "PASTE_GOOGLE_CALENDAR_ID@group.calendar.google.com",
+          "mode": "list",
+          "cachedResultName": "Venue bookings"
+        },
+        "start": "={{ $('Resolve action').first().json.row.starts_at }}",
+        "end": "={{ $('Resolve action').first().json.row.ends_at }}",
+        "additionalFields": {
+          "description": "=Booking #{{ $('Resolve action').first().json.booking_id }}\nContact: {{ $('Resolve action').first().json.row.applicant_name }} <{{ $('Resolve action').first().json.row.email }}>\nExpected: ~{{ $('Resolve action').first().json.row.attendance }} people\n\n{{ $('Resolve action').first().json.row.triage.summary }}",
+          "location": "={{ $('Resolve action').first().json.row.space }}",
+          "summary": "={{ $('Resolve action').first().json.row.space }}: {{ $('Resolve action').first().json.row.event_title }}"
+        }
+      },
+      "id": "eab5573c-0cf8-40d0-9e06-861e103b8495",
+      "name": "Book calendar",
+      "type": "n8n-nodes-base.googleCalendar",
+      "typeVersion": 1.2,
+      "position": [
+        2416,
+        160
+      ],
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "XDbU53PtZ89GOPzz",
+          "name": "Google Calendar"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "UPDATE venue.bookings SET calendar_event_id = $1 WHERE id = $2;",
+        "options": {
+          "queryReplacement": "={{ [ $json.id, $('Resolve action').first().json.booking_id ] }}"
+        }
+      },
+      "id": "cf981c71-ab0f-4b7e-9262-0c6465abe58e",
+      "name": "Store calendar id",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.5,
+      "position": [
+        2640,
+        160
+      ],
+      "credentials": {
+        "postgres": {
+          "id": "bu9TTRdaBtIaV0PR",
+          "name": "Venue Postgres"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "editMessageText",
+        "chatId": "={{ $('Resolve action').first().json.chat_id }}",
+        "messageId": "={{ $('Resolve action').first().json.message_id }}",
+        "text": "={{ $('Resolve action').first().json.original_text }}\n\n{{ $('Resolve action').first().json.label }}",
+        "additionalFields": {}
+      },
+      "id": "0bfd82e1-ea09-4efd-9951-b9ed506d278d",
+      "name": "Update Telegram card",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        2864,
+        256
+      ],
+      "webhookId": "a4e723a0-14d8-4451-a7ac-8f6bd90bd5be",
+      "credentials": {
+        "telegramApi": {
+          "id": "Q9bhIqof6naVKKmq",
+          "name": "Telegram bot"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Telegram button": {
+      "main": [
+        [
+          {
+            "node": "Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Config": {
+      "main": [
+        [
+          {
+            "node": "Is programmer?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is programmer?": {
+      "main": [
+        [
+          {
+            "node": "Load booking",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Not allowed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Load booking": {
+      "main": [
+        [
+          {
+            "node": "Resolve action",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Resolve action": {
+      "main": [
+        [
+          {
+            "node": "Already handled?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Already handled?": {
+      "main": [
+        [
+          {
+            "node": "Tell: already handled",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Ack button",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ack button": {
+      "main": [
+        [
+          {
+            "node": "Email applicant",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Email applicant": {
+      "main": [
+        [
+          {
+            "node": "Update booking",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update booking": {
+      "main": [
+        [
+          {
+            "node": "HubSpot update deal",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HubSpot update deal": {
+      "main": [
+        [
+          {
+            "node": "Is approve?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is approve?": {
+      "main": [
+        [
+          {
+            "node": "Book calendar",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Update Telegram card",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Book calendar": {
+      "main": [
+        [
+          {
+            "node": "Store calendar id",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Store calendar id": {
+      "main": [
+        [
+          {
+            "node": "Update Telegram card",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "af1aac41-203b-463c-a235-2119846c4485",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "027aa9aabc2adf53ccbdce984d027ac44eb49fb3890cba2aa8bb4ea3d21928bd"
+  },
+  "nodeGroups": [],
+  "id": "hYU3do5Z2gYFyEd6",
+  "tags": []
+}

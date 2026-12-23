@@ -1,0 +1,720 @@
+{
+  "name": "Venue booking 1 — Intake & AI triage",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Book a space at Kombinat",
+        "formDescription": "Tell us about your event. Our programming team reviews every request and replies within 3 working days.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Name",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Email",
+              "fieldType": "email",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Phone"
+            },
+            {
+              "fieldLabel": "Organisation or collective"
+            },
+            {
+              "fieldLabel": "Event title",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Event type",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Concert"
+                  },
+                  {
+                    "option": "Club night"
+                  },
+                  {
+                    "option": "Exhibition"
+                  },
+                  {
+                    "option": "Talk or workshop"
+                  },
+                  {
+                    "option": "Screening"
+                  },
+                  {
+                    "option": "Private or corporate"
+                  },
+                  {
+                    "option": "Other"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Description",
+              "fieldType": "textarea",
+              "placeholder": "What is the event, who is it for, who is performing or presenting?",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Links",
+              "fieldType": "textarea",
+              "placeholder": "Instagram, Bandcamp, website, past events"
+            },
+            {
+              "fieldLabel": "Date",
+              "fieldType": "date",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Start time",
+              "placeholder": "21:00",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "End time",
+              "placeholder": "02:00",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Alternative dates"
+            },
+            {
+              "fieldLabel": "Space",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Main hall"
+                  },
+                  {
+                    "option": "Gallery"
+                  },
+                  {
+                    "option": "Studio"
+                  },
+                  {
+                    "option": "Not sure"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Expected attendance",
+              "fieldType": "number",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Ticketing",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Free"
+                  },
+                  {
+                    "option": "Paid"
+                  },
+                  {
+                    "option": "Private or invite only"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Tech needs",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "PA"
+                  },
+                  {
+                    "option": "DJ setup"
+                  },
+                  {
+                    "option": "Projection"
+                  },
+                  {
+                    "option": "Lights"
+                  },
+                  {
+                    "option": "Other"
+                  }
+                ]
+              },
+              "multiselect": true
+            },
+            {
+              "fieldLabel": "Other tech needs or notes",
+              "fieldType": "textarea"
+            },
+            {
+              "fieldLabel": "Budget"
+            }
+          ]
+        },
+        "options": {
+          "appendAttribution": false,
+          "respondWithOptions": {
+            "values": {
+              "formSubmittedText": "Thanks! We've received your request and will get back to you within 3 working days."
+            }
+          }
+        }
+      },
+      "id": "4dfa7885-0e48-4b22-bb1a-e10975435d1a",
+      "name": "Booking form",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.2,
+      "position": [
+        -384,
+        -208
+      ],
+      "webhookId": "89876e52-5a17-4c5c-8cf9-d00781b611c2"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "86dade82-b5ac-4ca8-bdf2-3666fb384b6b",
+              "name": "venue_name",
+              "value": "Kombinat",
+              "type": "string"
+            },
+            {
+              "id": "00b8823f-a46a-4f74-b5b1-5f870381c466",
+              "name": "programmer_chat_id",
+              "value": "PASTE_YOUR_TELEGRAM_CHAT_ID",
+              "type": "string"
+            },
+            {
+              "id": "a771ecca-390e-40c8-89b7-279a2b10e8ea",
+              "name": "calendar_id",
+              "value": "PASTE_GOOGLE_CALENDAR_ID@group.calendar.google.com",",
+              "type": "string"
+            },
+            {
+              "id": "45407ffd-a090-458a-a9dd-7ecca09b79a4",
+              "name": "venue_csv_url",
+              "value": "PASTE_PUBLISHED_SHEET_CSV_URL",
+              "type": "string"
+            },
+            {
+              "id": "882a8178-0d9f-428e-975b-b26b835919c1",
+              "name": "model",
+              "value": "claude-sonnet-5-5",
+              "type": "string"
+            },
+            {
+              "id": "8e9080a4-35dc-4301-b3d8-d751974582e0",
+              "name": "hubspot_pipeline",
+              "value": "default",
+              "type": "string"
+            },
+            {
+              "id": "fea4720e-f789-45e4-b136-c774fde6a5e7",
+              "name": "stage_new",
+              "value": "appointmentscheduled",
+              "type": "string"
+            },
+            {
+              "id": "f37dc96e-45d6-49be-82f6-2e403cc7a038",
+              "name": "stage_waiting",
+              "value": "qualifiedtobuy",
+              "type": "string"
+            },
+            {
+              "id": "150629d7-b7a3-4173-8de0-7895173e0ebf",
+              "name": "stage_confirmed",
+              "value": "closedwon",
+              "type": "string"
+            },
+            {
+              "id": "d20d3811-ca9a-4d80-acbd-432b3fd90db8",
+              "name": "stage_declined",
+              "value": "closedlost",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "5425a7b8-0610-4f4e-8c5e-7204a0e450d5",
+      "name": "Config",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -160,
+        -208
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Turns the form's date + times (Belgrade local) into ISO timestamps and a calendar search window.\nconst TZ = 'Europe/Belgrade';\nconst f = $('Booking form').first().json;\nconst [y, mo, d] = String(f['Date']).slice(0, 10).split('-').map(Number);\nconst hm = t => { const m = String(t || '').match(/(\\d{1,2})[:.]?(\\d{2})?/) || []; return [Number(m[1] || 0), Number(m[2] || 0)]; };\nconst offsetMin = t => {\n  const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: TZ, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' })\n    .formatToParts(new Date(t)).map(x => [x.type, x.value]));\n  return (Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour, +p.minute) - t) / 60000;\n};\nconst local = (dd, h, m) => { const guess = Date.UTC(y, mo - 1, dd, h, m); return new Date(guess - offsetMin(guess) * 60000); };\nconst [sh, sm] = hm(f['Start time']);\nconst [eh, em] = hm(f['End time']);\nconst start = local(d, sh, sm);\nlet end = local(d, eh, em);\nif (end <= start) end = local(d + 1, eh, em);   // past midnight\nconst day = 24 * 3600 * 1000;\nreturn [{ json: {\n  starts_at: start.toISOString(),\n  ends_at: end.toISOString(),\n  window_start: new Date(start.getTime() - day).toISOString(),\n  window_end: new Date(end.getTime() + day).toISOString(),\n}}];"
+      },
+      "id": "9fe48502-7829-4d21-8fc4-21bd082ce662",
+      "name": "Compute dates",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        64,
+        -208
+      ]
+    },
+    {
+      "parameters": {
+        "url": "={{ $('Config').first().json.venue_csv_url }}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "text"
+            }
+          }
+        }
+      },
+      "id": "586d4612-aae1-4e7d-baab-2fa6d443862e",
+      "name": "Get venue config",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        272,
+        -208
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "calendar": {
+          "__rl": true,
+          "value": "PASTE_GOOGLE_CALENDAR_ID@group.calendar.google.com",
+          "mode": "list",
+          "cachedResultName": "Venue bookings"
+        },
+        "returnAll": true,
+        "options": {
+          "timeMin": "={{ $('Compute dates').first().json.window_start }}",
+          "timeMax": "={{ $('Compute dates').first().json.window_end }}",
+          "singleEvents": true
+        }
+      },
+      "id": "cb6d9e8b-1837-4bfd-96f5-db8a30d9bb6e",
+      "name": "Get nearby bookings",
+      "type": "n8n-nodes-base.googleCalendar",
+      "typeVersion": 1.2,
+      "position": [
+        464,
+        -208
+      ],
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "XDbU53PtZ89GOPzz",
+          "name": "Google Calendar"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const loc = d => new Date(d).toLocaleString('en-GB', { timeZone: 'Europe/Belgrade', weekday: 'short', day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });\n\nconst SYSTEM_PROMPT = \"You are the booking assistant for an independent cultural centre. You review incoming booking applications for the venue's programmer, who makes the final decision. You never accept or decline on your own; you prepare everything so the programmer can decide in under a minute.\\n\\nYou receive:\\n- VENUE: the venue's spaces, gear, rates, rules and programming priorities\\n- CALENDAR: existing bookings that overlap or sit near the requested dates\\n- APPLICATION: the applicant's form submission\\n\\nDo the following:\\n1. Summarize the application in 2\\u20133 plain sentences: who, what, when, where, how many.\\n2. Score programming fit from 1 to 10 against the venue's priorities and \\\"not a fit\\\" list. Give short reasons. Be fair to unknown or emerging artists; lack of fame is not a negative.\\n3. Check practicalities:\\n   - Date and time conflicts with CALENDAR (also flag same-day bookings in other spaces that could cause noise or load-in clashes)\\n   - Capacity vs expected attendance for the requested space\\n   - Requested tech vs available gear; list anything the venue can't provide\\n   - Curfew, lead time, security and sound-technician rules\\n4. Classify the booking as \\\"cultural\\\" or \\\"commercial\\\" and estimate the price from the rate card. Show the calculation. If unclear, say what's missing.\\n5. List any information that's missing and needed to decide.\\n6. Recommend one of: \\\"approve\\\", \\\"decline\\\", \\\"ask\\\" (ask = needs more info first). The programmer decides; your recommendation is advice.\\n7. Draft three emails to the applicant, in the language the application was written in: acceptance, decline, and a request for missing info. Warm, short, specific to their event. Sign as \\\"{{venue_name}} programming team\\\". The decline must be kind, give a brief honest reason, and, where it makes sense, suggest another space or date. Never promise anything the venue can't provide.\\n\\nRespond with JSON only, no markdown fences, matching exactly:\\n{\\n  \\\"summary\\\": \\\"string\\\",\\n  \\\"fit_score\\\": 1-10,\\n  \\\"fit_reasons\\\": [\\\"string\\\"],\\n  \\\"booking_type\\\": \\\"cultural\\\" | \\\"commercial\\\",\\n  \\\"conflicts\\\": [\\\"string\\\"],\\n  \\\"capacity_ok\\\": true | false,\\n  \\\"tech_gaps\\\": [\\\"string\\\"],\\n  \\\"rule_flags\\\": [\\\"string\\\"],\\n  \\\"price_estimate\\\": { \\\"amount_eur\\\": number | null, \\\"calculation\\\": \\\"string\\\" },\\n  \\\"missing_info\\\": [\\\"string\\\"],\\n  \\\"recommendation\\\": \\\"approve\\\" | \\\"decline\\\" | \\\"ask\\\",\\n  \\\"recommendation_reason\\\": \\\"string\\\",\\n  \\\"emails\\\": {\\n    \\\"accept\\\": { \\\"subject\\\": \\\"string\\\", \\\"body\\\": \\\"string\\\" },\\n    \\\"decline\\\": { \\\"subject\\\": \\\"string\\\", \\\"body\\\": \\\"string\\\" },\\n    \\\"ask\\\": { \\\"subject\\\": \\\"string\\\", \\\"body\\\": \\\"string\\\" }\\n  }\\n}\\n\\nUse empty arrays when there's nothing to report. Do not invent facts about the applicant or the venue.\\n\";\n\nconst cfg = $('Config').first().json;\nconst form = $('Booking form').first().json;\nconst dates = $('Compute dates').first().json;\nconst csv = $('Get venue config').first().json.data || '';\n\nconst events = $('Get nearby bookings').all()\n  .map(i => i.json)\n  .filter(e => e && e.id)\n  .map(e => `- ${e.summary || '(untitled)'} | ${e.start?.dateTime || e.start?.date} → ${e.end?.dateTime || e.end?.date}${e.location ? ' | ' + e.location : ''}`);\n\n// Keep only the applicant's answers (drop n8n metadata fields).\nconst application = {};\nfor (const [k, v] of Object.entries(form)) {\n  if (['submittedAt', 'formMode'].includes(k)) continue;\n  application[k] = v;\n}\n\nconst user = [\n  'VENUE (CSV: section,key,value):',\n  csv.trim(),\n  '',\n  `CALENDAR (existing bookings between ${dates.window_start} and ${dates.window_end}, timezone ${'Europe/Belgrade'}):`,\n  events.length ? events.join('\\n') : '- none',\n  '',\n  `TODAY: ${new Date().toISOString().slice(0, 10)}`,\n  `REQUESTED SLOT (Belgrade local time): ${loc(dates.starts_at)} → ${loc(dates.ends_at)}`,\n  '',\n  'APPLICATION:',\n  JSON.stringify(application, null, 2),\n].join('\\n');\n\nreturn [{ json: {\n  application,\n  request_body: {\n    model: cfg.model,\n    max_tokens: 8000,\n    system: SYSTEM_PROMPT.replaceAll('{{venue_name}}', cfg.venue_name),\n    messages: [{ role: 'user', content: user }],\n  },\n}}];"
+      },
+      "id": "fac90833-9f92-4568-9037-cf97473b6a4a",
+      "name": "Build prompt",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        720,
+        -208
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.anthropic.com/v1/messages",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "anthropicApi",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "anthropic-version",
+              "value": "2023-06-01"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.request_body) }}",
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "id": "c421b100-e525-4e69-84f5-d6e13338b901",
+      "name": "Claude triage",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        944,
+        -208
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000,
+      "credentials": {
+        "anthropicApi": {
+          "id": "COB70xGdHFAmfbxD",
+          "name": "Anthropic key"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Parses the model's JSON. If anything is off, fall back to \"ask\" so a human always looks at it.\nconst raw = ($json.content || []).filter(c => c.type === 'text').map(c => c.text).join('').trim();\nconst cleaned = raw.replace(/^```(?:json)?\\s*/i, '').replace(/```\\s*$/, '');\n\nlet t;\nlet parse_error = null;\ntry {\n  t = JSON.parse(fixNewlines(cleaned));\n} catch (e) {\n  parse_error = e.message;\n  t = {};\n}\n\nconst arr = v => (Array.isArray(v) ? v : []);\nconst email = e => ({ subject: e?.subject || '', body: e?.body || '' });\n\nconst triage = {\n  summary: t.summary || '(AI summary unavailable — review the application manually)',\n  fit_score: Number.isFinite(+t.fit_score) ? Math.min(10, Math.max(1, Math.round(+t.fit_score))) : null,\n  fit_reasons: arr(t.fit_reasons),\n  booking_type: t.booking_type === 'commercial' ? 'commercial' : 'cultural',\n  conflicts: arr(t.conflicts),\n  capacity_ok: t.capacity_ok !== false,\n  tech_gaps: arr(t.tech_gaps),\n  rule_flags: arr(t.rule_flags),\n  price_estimate: {\n    amount_eur: Number.isFinite(+t.price_estimate?.amount_eur) ? +t.price_estimate.amount_eur : null,\n    calculation: t.price_estimate?.calculation || '',\n  },\n  missing_info: arr(t.missing_info),\n  recommendation: ['approve', 'decline', 'ask'].includes(t.recommendation) ? t.recommendation : 'ask',\n  recommendation_reason: t.recommendation_reason || (parse_error ? `AI reply could not be parsed: ${parse_error}` : ''),\n  emails: {\n    accept: email(t.emails?.accept),\n    decline: email(t.emails?.decline),\n    ask: email(t.emails?.ask),\n  },\n  parse_error,\n};\n\nreturn [{ json: { triage } }];\n\nfunction fixNewlines(s) {\n  let out = '', inStr = false, esc = false;\n  for (const ch of s) {\n    if (inStr) {\n      if (esc) { esc = false; out += ch; continue; }\n      if (ch === '\\\\') { esc = true; out += ch; continue; }\n      if (ch === '\"') inStr = false;\n      if (ch === '\\n') { out += '\\\\n'; continue; }\n      if (ch === '\\r') continue;\n      if (ch === '\\t') { out += '\\\\t'; continue; }\n      out += ch;\n    } else {\n      if (ch === '\"') inStr = true;\n      out += ch;\n    }\n  }\n  return out;\n}"
+      },
+      "id": "fac81757-fb61-4c8a-83d4-779abf8e3248",
+      "name": "Parse triage",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1152,
+        -208
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "INSERT INTO venue.bookings\n  (applicant_name, email, event_title, event_type, space, starts_at, ends_at, attendance, application, triage)\nVALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9::jsonb, $10::jsonb)\nRETURNING id;",
+        "options": {
+          "queryReplacement": "={{ [ $('Booking form').first().json['Name'], $('Booking form').first().json['Email'], $('Booking form').first().json['Event title'], $('Booking form').first().json['Event type'], $('Booking form').first().json['Space'], $('Compute dates').first().json.starts_at, $('Compute dates').first().json.ends_at, parseInt($('Booking form').first().json['Expected attendance']) || null, JSON.stringify($('Build prompt').first().json.application), JSON.stringify($('Parse triage').first().json.triage) ] }}"
+        }
+      },
+      "id": "b57f1854-ea8f-4277-84fc-03d3f6240828",
+      "name": "Save booking",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.5,
+      "position": [
+        1408,
+        -192
+      ],
+      "credentials": {
+        "postgres": {
+          "id": "bu9TTRdaBtIaV0PR",
+          "name": "Venue Postgres"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.hubapi.com/crm/v3/objects/contacts/batch/upsert",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ inputs: [{ id: $('Booking form').first().json['Email'], idProperty: 'email', properties: { email: $('Booking form').first().json['Email'], firstname: String($('Booking form').first().json['Name']).split(' ')[0], lastname: String($('Booking form').first().json['Name']).split(' ').slice(1).join(' '), phone: $('Booking form').first().json['Phone'] || '', company: $('Booking form').first().json['Organisation or collective'] || '' } }] }) }}",
+        "options": {}
+      },
+      "id": "9ee9b180-2ac7-40ef-b294-398d9a7693ce",
+      "name": "HubSpot upsert contact",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1584,
+        -192
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "dWiKtQzLAPSMOvka",
+          "name": "HubSpot token"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.hubapi.com/crm/v3/objects/deals",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ (() => { const f = $('Booking form').first().json; const t = $('Parse triage').first().json.triage; const c = $('Config').first().json; const contactId = $('HubSpot upsert contact').first().json.results?.[0]?.id; const body = { properties: { dealname: `#${$('Save booking').first().json.id} ${f['Event title']} (${f['Space']}, ${String(f['Date']).slice(0,10)})`, pipeline: c.hubspot_pipeline, dealstage: c.stage_new, amount: t.price_estimate.amount_eur ?? '', description: `${t.summary}\\n\\nFit ${t.fit_score}/10 · ${t.booking_type} · AI suggests ${t.recommendation}\\n${t.recommendation_reason}` } }; if (contactId) body.associations = [{ to: { id: contactId }, types: [{ associationCategory: 'HUBSPOT_DEFINED', associationTypeId: 3 }] }]; return JSON.stringify(body); })() }}",
+        "options": {}
+      },
+      "id": "800e1cb3-b49b-465d-9392-f71703ee2f90",
+      "name": "HubSpot create deal",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1792,
+        -160
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "dWiKtQzLAPSMOvka",
+          "name": "HubSpot token"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "UPDATE venue.bookings SET hubspot_contact_id = NULLIF($1, ''), hubspot_deal_id = NULLIF($2, '') WHERE id = $3;",
+        "options": {
+          "queryReplacement": "={{ [ $('HubSpot upsert contact').first().json.results?.[0]?.id || '', $('HubSpot create deal').first().json.id || '', $('Save booking').first().json.id ] }}"
+        }
+      },
+      "id": "fcffa9e0-78ef-4a74-b3a7-aff970a0f46d",
+      "name": "Store HubSpot ids",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.5,
+      "position": [
+        2032,
+        -208
+      ],
+      "credentials": {
+        "postgres": {
+          "id": "bu9TTRdaBtIaV0PR",
+          "name": "Venue Postgres"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');\nconst form = $('Booking form').first().json;\nconst dates = $('Compute dates').first().json;\nconst t = $('Parse triage').first().json.triage;\nconst id = $('Save booking').first().json.id;\nconst deal = $('HubSpot create deal').first()?.json?.id;\nconst tz = 'Europe/Belgrade';\n\nconst when = new Date(dates.starts_at).toLocaleString('en-GB', { timeZone: tz, weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });\nconst until = new Date(dates.ends_at).toLocaleTimeString('en-GB', { timeZone: tz, hour: '2-digit', minute: '2-digit' });\nconst price = t.price_estimate.amount_eur != null ? `€${t.price_estimate.amount_eur}` : 'price unclear';\nconst recIcon = { approve: '✅', decline: '❌', ask: '❓' }[t.recommendation];\n\nconst flags = [\n  ...t.conflicts.map(x => `📅 ${esc(x)}`),\n  ...(t.capacity_ok ? [] : ['👥 Over capacity for the requested space']),\n  ...t.tech_gaps.map(x => `🔌 ${esc(x)}`),\n  ...t.rule_flags.map(x => `⚠️ ${esc(x)}`),\n  ...t.missing_info.map(x => `✍️ Missing: ${esc(x)}`),\n];\n\nconst lines = [\n  `🎛 <b>Booking request #${id}</b> — fit ${t.fit_score ?? '?'}/10`,\n  `<b>${esc(form['Event title'])}</b> (${esc(form['Event type'])})`,\n  `${esc(form['Space'])} · ${when}–${until} · ~${esc(form['Expected attendance'])} people`,\n  `${esc(form['Name'])}${form['Organisation or collective'] ? ' / ' + esc(form['Organisation or collective']) : ''} · ${esc(form['Email'])}`,\n  `${t.booking_type} · est. ${price}`,\n  '',\n  esc(t.summary),\n   ...(flags.length ? ['', ...flags.slice(0, 4), ...(flags.length > 4 ? [`+${flags.length - 4} more in HubSpot`] : [])] : []),\n  '',\n  `${recIcon} <b>AI suggests: ${t.recommendation.toUpperCase()}</b> — ${esc(t.recommendation_reason)}`,\n  ...(deal ? [`<i>HubSpot deal ${esc(deal)}</i>`] : []),\n];\n\nreturn [{ json: { text: lines.join('\\n').slice(0, 4000), booking_id: id } }];"
+      },
+      "id": "6095b228-33c3-43f8-a6ba-6675196b5b08",
+      "name": "Build Telegram card",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2256,
+        -208
+      ]
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Config').first().json.programmer_chat_id }}",
+        "text": "={{ $json.text }}",
+        "replyMarkup": "inlineKeyboard",
+        "inlineKeyboard": {
+          "rows": [
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "✅ Approve",
+                    "additionalFields": {
+                      "callback_data": "=approve:{{ $json.booking_id }}"
+                    }
+                  },
+                  {
+                    "text": "❌ Decline",
+                    "additionalFields": {
+                      "callback_data": "=decline:{{ $json.booking_id }}"
+                    }
+                  },
+                  {
+                    "text": "❓ Ask for info",
+                    "additionalFields": {
+                      "callback_data": "=ask:{{ $json.booking_id }}"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "HTML"
+        }
+      },
+      "id": "06b69717-3e6b-4617-a568-2bb5159c02e4",
+      "name": "Notify programmer",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        2480,
+        -208
+      ],
+      "webhookId": "aadb8eef-72d6-43d8-988e-848979d8f24f",
+      "credentials": {
+        "telegramApi": {
+          "id": "Q9bhIqof6naVKKmq",
+          "name": "Telegram bot"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Booking form": {
+      "main": [
+        [
+          {
+            "node": "Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Config": {
+      "main": [
+        [
+          {
+            "node": "Compute dates",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Compute dates": {
+      "main": [
+        [
+          {
+            "node": "Get venue config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get venue config": {
+      "main": [
+        [
+          {
+            "node": "Get nearby bookings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get nearby bookings": {
+      "main": [
+        [
+          {
+            "node": "Build prompt",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build prompt": {
+      "main": [
+        [
+          {
+            "node": "Claude triage",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Claude triage": {
+      "main": [
+        [
+          {
+            "node": "Parse triage",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse triage": {
+      "main": [
+        [
+          {
+            "node": "Save booking",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save booking": {
+      "main": [
+        [
+          {
+            "node": "HubSpot upsert contact",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HubSpot upsert contact": {
+      "main": [
+        [
+          {
+            "node": "HubSpot create deal",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HubSpot create deal": {
+      "main": [
+        [
+          {
+            "node": "Store HubSpot ids",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Store HubSpot ids": {
+      "main": [
+        [
+          {
+            "node": "Build Telegram card",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Telegram card": {
+      "main": [
+        [
+          {
+            "node": "Notify programmer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "eba7231d-7d58-4568-ab00-21e73ddc4c92",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "027aa9aabc2adf53ccbdce984d027ac44eb49fb3890cba2aa8bb4ea3d21928bd"
+  },
+  "nodeGroups": [],
+  "id": "8zhEeEC6jSd7p66Q",
+  "tags": []
+}
